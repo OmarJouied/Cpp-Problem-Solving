@@ -3,24 +3,32 @@
 
 using namespace std;
 
-double CircleArea(int CircleRay)
+double ReadCircleRay()
 {
-    const float PI = 3.14;
-
-    return ceil(PI * pow(CircleRay, 2));
-}
-
-int main()
-{
-    int CircleRay;
-    double Area;
+    double CircleRay;
 
     cout << "Enter the Circle Ray?\n";
     cin >> CircleRay;
 
-     Area = CircleArea(CircleRay);
+    return CircleRay;
+}
 
+double CircleArea(double CircleRay)
+{
+    const float PI = 3.14;
+
+    return PI * pow(CircleRay, 2);
+}
+
+void PrintCircleArea(double Area)
+{
     cout << "\nCircle Area = " << Area << endl;
+}
+
+int main()
+{
+
+    PrintCircleArea(CircleArea(ReadCircleRay()));
 
     return 0;
 }
