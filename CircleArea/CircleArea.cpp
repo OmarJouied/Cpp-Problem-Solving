@@ -3,21 +3,21 @@
 
 using namespace std;
 
-double ReadCircleRay()
+double ReadCircleRadius()
 {
-    double CircleRay;
+    double CircleRadius;
 
-    cout << "Enter the Circle Ray?\n";
-    cin >> CircleRay;
+    cout << "Enter the Circle Radius?\n";
+    cin >> CircleRadius;
 
-    return CircleRay;
+    return CircleRadius;
 }
 
-double CircleArea(double CircleRay)
+double CircleArea(double CircleRadius)
 {
     const float PI = 3.14;
 
-    return PI * pow(CircleRay, 2);
+    return PI * pow(CircleRadius, 2);
 }
 
 void PrintCircleArea(double Area)
@@ -28,7 +28,7 @@ void PrintCircleArea(double Area)
 int main()
 {
 
-    PrintCircleArea(CircleArea(ReadCircleRay()));
+    PrintCircleArea(CircleArea(ReadCircleRadius()));
 
     return 0;
 }
