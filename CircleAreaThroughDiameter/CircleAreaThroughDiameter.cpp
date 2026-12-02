@@ -3,24 +3,32 @@
 
 using namespace std;
 
-double CircleAreaThroughDiameter(int Diameter)
+double ReadDiameter()
 {
-    const float PI = 3.14;
-
-    return ceil(PI * pow(Diameter, 2) / 4);
-}
-
-int main()
-{
-    int Diameter;
-    float Area;
+    double Diameter;
 
     cout << "Enter the circle diameter ?\n";
     cin >> Diameter;
 
-    Area = CircleAreaThroughDiameter(Diameter);
+    return Diameter;
+}
 
+double CircleAreaThroughDiameter(double Diameter)
+{
+    const float PI = 3.14;
+
+    return PI * pow(Diameter, 2) / 4;
+}
+
+void PrintCircleArea(double Area)
+{
     cout << "\nCircle Area = " << Area << endl;
+}
+
+int main()
+{
+
+    PrintCircleArea(CircleAreaThroughDiameter(ReadDiameter()));
 
     return 0;
 }
