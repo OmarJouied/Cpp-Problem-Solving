@@ -3,24 +3,32 @@
 
 using namespace std;
 
-double CircleAreaInscribedInASquare(int length)
+double ReadSquareLength()
 {
-    const float PI = 3.14;
-
-    return ceil(PI * pow(length, 2) / 4);
-}
-
-int main()
-{
-    int length;
-    double Area;
+    double length;
 
     cout << "Enter the length of Square ?\n";
     cin >> length;
 
-    Area = CircleAreaInscribedInASquare(length);
+    return length;
+}
 
+double CircleAreaInscribedInASquare(double length)
+{
+    const float PI = 3.14;
+
+    return PI * pow(length, 2) / 4;
+}
+
+void PrintCircleArea(double Area)
+{
     cout << "\nCircle Area = " << Area << endl;
+}
+
+int main()
+{
+    
+    PrintCircleArea(CircleAreaInscribedInASquare(ReadSquareLength()));
 
     return 0;
 }
