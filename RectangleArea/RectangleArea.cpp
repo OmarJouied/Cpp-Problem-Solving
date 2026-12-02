@@ -1,4 +1,5 @@
 #include <iostream>
+#include <bit>
 using namespace std;
 
 void ReadDimensions(float& length, float& width)
@@ -23,9 +24,9 @@ void PrintArea(float Area)
 int main()
 {
     float length, width;
-
+    cout << (bit_cast<uint32_t>(float(-2.5)) >> 31);
     ReadDimensions(length, width);
-
+    
     PrintArea(calculateRectangleArea(width, length));
 
     return 0;

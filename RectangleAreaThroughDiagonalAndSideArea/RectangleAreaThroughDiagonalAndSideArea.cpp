@@ -3,24 +3,32 @@
 
 using namespace std;
 
-double calculateRectangleAreaThroughDiagonalAndSideArea(double width, double diagonal)
+void ReadDimensions(double& width, double& diagonal)
 {
-    return width * sqrt(pow(diagonal, 2) - pow(width, 2));
-}
-
-int main()
-{
-    double width, diagonal, area;
-
     cout << "Please enter the width?\n";
     cin >> width;
 
     cout << "Please enter the diagonal?\n";
     cin >> diagonal;
+}
 
-    area = calculateRectangleAreaThroughDiagonalAndSideArea(width, diagonal);
+double CalculateRectangleAreaThroughDiagonalAndSideArea(double width, double diagonal)
+{
+    return width * sqrt(pow(diagonal, 2) - pow(width, 2));
+}
 
-    cout << "Rectangle Area = " << area << endl;
+void PrintRectangleArea(double Area)
+{
+    cout << "Rectangle Area = " << Area << endl;
+}
+
+int main()
+{
+    double width, diagonal;
+
+    ReadDimensions(width, diagonal);
+
+    PrintRectangleArea(CalculateRectangleAreaThroughDiagonalAndSideArea(width, diagonal));
 
     return 0;
 }
