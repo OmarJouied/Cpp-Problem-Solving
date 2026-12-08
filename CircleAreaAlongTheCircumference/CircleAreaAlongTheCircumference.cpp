@@ -3,24 +3,31 @@
 
 using namespace std;
 
-double CircleAreaAlongTheCircumference(int Circumference)
+double ReadCircumference()
+{
+    double Circumference;
+
+    cout << "Enter the Circumference?\n";
+    cin >> Circumference;
+
+    return Circumference;
+}
+
+double CircleAreaAlongTheCircumference(double Circumference)
 {
     const float PI = 3.14;
     
     return pow(Circumference, 2) / (4 * PI);
 }
 
+void PrintCircleArea(double CircleArea)
+{
+    cout << "Circle Area = " << CircleArea << endl;
+}
+
 int main()
 {
-    int Circumference;
-    double Area;
-
-    cout << "Enter the Circumference?\n";
-    cin >> Circumference;
-
-    Area = CircleAreaAlongTheCircumference(Circumference);
-
-    cout << "Circle Area = " << Area << endl;
+    PrintCircleArea(CircleAreaAlongTheCircumference(ReadCircumference()));
 
     return 0;
 }
