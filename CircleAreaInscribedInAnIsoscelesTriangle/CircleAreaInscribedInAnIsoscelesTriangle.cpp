@@ -3,27 +3,34 @@
 
 using namespace std;
 
-double CircleAreaInscribedInAnIsoscelesTriangle(int base, int leg)
+void ReadIsoscelesTriangleDimenssions(double& leg, double& base)
 {
-	const float PI = 3.14;
+	cout << "Enter leg?\n";
+	cin >> leg;
+
+	cout << "Enter base?\n";
+	cin >> base;
+}
+
+double CircleAreaInscribedInAnIsoscelesTriangle(double leg, double base)
+{
+	const double PI = 3.141592653589793238;
 
 	return PI * pow(base, 2) / 4 * (2 * leg - base) / (2 * leg + base);
 }
 
+void PrintCircleArea(double CircleArea)
+{
+	cout << "Circle Area = " << CircleArea << endl;
+}
+
 int main()
 {
-	int leg, base;
-	float Area;
+	double leg, base;
 
-	cout << "Enter A?\n";
-	cin >> leg;
+	ReadIsoscelesTriangleDimenssions(leg, base);
 
-	cout << "Enter B?\n";
-	cin >> base;
-
-	Area = CircleAreaInscribedInAnIsoscelesTriangle(base, leg);
-
-	cout << "Circle Area = " << Area << endl;
+	PrintCircleArea(CircleAreaInscribedInAnIsoscelesTriangle(leg, base));
 
 	return 0;
 }
