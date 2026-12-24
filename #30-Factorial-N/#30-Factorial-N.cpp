@@ -1,27 +1,72 @@
 #include <iostream>
 using namespace std;
 
-long FactorialN(int Number)
+int ReadPositiveNumber(string Message)
 {
-    long Factorial = 1;
-    int i = 1;
-    while (i <= Number)
+    int PositiveNumber;
+
+    do
     {
-        Factorial *= i;
-        i++;
-    }
-    
+        cout << Message << endl;
+        cin >> PositiveNumber;
+
+    } while (PositiveNumber < 0);
+
+    return PositiveNumber;
+}
+
+unsigned long FactorialN_ForLoop(int Number)
+{
+    cout << "For:\n";
+    unsigned long Factorial = 1;
+
+    for (int Coefficient = 1; Coefficient <= Number; Coefficient++)
+        Factorial *= Coefficient;
+
     return Factorial;
+}
+
+unsigned long FactorialN_WhileLoop(int Number)
+{
+    cout << "While:\n";
+    unsigned long Factorial = 1;
+
+    int Coefficient = 1;
+    while (Coefficient <= Number)
+    {
+        Factorial *= Coefficient;
+        Coefficient++;
+    }
+
+    return Factorial;
+}
+
+unsigned long FactorialN_DoWhileLoop(int Number)
+{
+    cout << "Do While:\n";
+    unsigned long Factorial = 1;
+
+    int Coefficient = 1;
+    do {
+        Factorial *= Coefficient;
+        Coefficient++;
+    } while (Coefficient <= Number);
+
+    return Factorial;
+}
+
+void PrintFactorial(unsigned long Factorial)
+{
+    cout << "Factorial" << " = " << Factorial << endl;
 }
 
 int main()
 {
-    int Number;
+    int Number = ReadPositiveNumber("Please enter a Positive Number?");
 
-    cout << "Please enter a Number?\n";
-    cin >> Number;
-
-    cout << "Factorail " << Number << " = " << FactorialN(Number) << endl;
+    PrintFactorial(FactorialN_ForLoop(Number));
+    PrintFactorial(FactorialN_WhileLoop(Number));
+    PrintFactorial(FactorialN_DoWhileLoop(Number));
 
     return 0;
 }
