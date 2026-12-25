@@ -1,35 +1,53 @@
 #include <iostream>
+#include <cmath>
+
 using namespace std;
 
-void ReadNumberAndPower(int& Number, int& Power)
+int ReadNumber(string Message)
 {
-    cout << "Please enter a Number?\n";
+    int Number;
+
+    cout << Message << endl;
     cin >> Number;
 
-    cout << "Please enter a Power?\n";
-    cin >> Power;
+    return Number;
 }
 
-long PowerOfM(int Number, int Power)
+int PowerPositiveOfM(int Number, int Power)
 {
-    long PowerResult = 1;
-    int i = 1;
-    while (i <= Power)
+    int PowerResult = 1;
+
+    for (int Counter = 1; Counter <= Power; Counter++)
     {
         PowerResult *= Number;
-        i++;
     }
 
     return PowerResult;
 }
 
+double PowerNegativeOfM(int Number, int Power)
+{
+    return (double)1 / PowerPositiveOfM(Number, -Power);
+}
+
+double PowerOfM(int Number, int Power)
+{
+    if (Power < 0)
+        return PowerNegativeOfM(Number, Power);
+    return PowerPositiveOfM(Number, Power);
+}
+
+void PrintPowerResult(int Number, int Power)
+{
+    cout << Number << " ^ " << Power << " = " << PowerOfM(Number, Power) << endl;
+}
+
 int main()
 {
-    int Number, Power;
-
-    ReadNumberAndPower(Number, Power);
-
-    cout << Number << " ^ " << Power << " = " << PowerOfM(Number, Power) << endl;
-
+    PrintPowerResult(
+        ReadNumber("Please enter a number?"),
+        ReadNumber("Please enter a power?")
+    );
+    
     return 0;
 }
