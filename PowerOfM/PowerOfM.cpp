@@ -3,22 +3,39 @@
 
 using namespace std;
 
-void PowerOfM(int Number, int Power)
+int ReadNumber(string Message)
 {
-    cout << Number << " ^ " << Power << " = " << pow(Number, Power) << endl;
+    int Number;
+
+    cout << Message << endl;
+    cin >> Number;
+
+    return Number;
+}
+
+int PowerOfM(int Number, int Power)
+{
+    int PowerResult = 1;
+
+    for (int Counter = 1; Counter <= Power; Counter++)
+    {
+        PowerResult *= Number;
+    }
+
+    return PowerResult;
+}
+
+void PrintPowerResult(int Number, int Power)
+{
+    cout << Number << " ^ " << Power << " = " << PowerOfM(Number, Power) << endl;
 }
 
 int main()
 {
-    int Number, Power;
-
-    cout << "Please enter a Number?\n";
-    cin >> Number;
-
-    cout << "Please enter a Power?\n";
-    cin >> Power;
+    PrintPowerResult(
+        ReadNumber("Please enter a number?"),
+        ReadNumber("Please enter a power?")
+    );
     
-    PowerOfM(Number, Power);
-
     return 0;
 }
