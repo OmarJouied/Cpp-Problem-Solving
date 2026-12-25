@@ -13,7 +13,7 @@ int ReadNumber(string Message)
     return Number;
 }
 
-int PowerOfM(int Number, int Power)
+int PowerPositiveOfM(int Number, int Power)
 {
     int PowerResult = 1;
 
@@ -23,6 +23,18 @@ int PowerOfM(int Number, int Power)
     }
 
     return PowerResult;
+}
+
+double PowerNegativeOfM(int Number, int Power)
+{
+    return (double)1 / PowerPositiveOfM(Number, -Power);
+}
+
+double PowerOfM(int Number, int Power)
+{
+    if (Power < 0)
+        return PowerNegativeOfM(Number, Power);
+    return PowerPositiveOfM(Number, Power);
 }
 
 void PrintPowerResult(int Number, int Power)
